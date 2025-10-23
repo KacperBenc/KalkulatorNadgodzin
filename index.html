@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kalkulator Nadgodzin</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <p class="opis">
+            Witam, oto kalkulator pomagający wyliczyć kwotę nadgodzin za dany kwartał. 
+            Całość obliczeń dzieje się po stronie użytkownika w przeglądarce, 
+            zatem nie mam żadnych wglądów do wartości jakie wpisujecie.
+            <br>W polu Podstawa wynagrodzenia nalezy wpisac swoją podstawe brutto z umowy.
+            <br>W przypadku dostania podwyzki w ostatnim kwartale nalezy wpisać najwyzszą wartość.
+            <br>W polu Premie netto nalezy wpisac wartosci premii jakie wpłyneły na wasze konta. 
+           <br>Nadgodziny 50tki - nadgodziny w tygodniu i soboty
+           <br>Nadgodziny 100tki - niedziele święta i soboty od 22 do 6.
+            <br>Liczba godzin - w 3 kwartale 2025 było to 536h, w 4 będzie 480h
+            <p>Bardzo proszę o informację zwrotną czy kalkulator działa prawidłowo :)</p>
+        </p>
+
+        <h1>Kalkulator Nadgodzin</h1>
+
+        <form id="formNadgodziny">
+            <label>Liczba godzin w kwartale:</label>
+            <input type="number" id="godzinyKwartal" value="536" required>
+
+            <label>Podstawa wynagrodzenia (brutto):</label>
+            <input type="number" id="podstawaBrutto" value="5000" required>
+
+            <label>Premie netto (do 3 premii):</label>
+            <div class="premie">
+                <input type="number" id="premia1" placeholder="Premia 1" value="0">
+                <input type="number" id="premia2" placeholder="Premia 2" value="0">
+                <input type="number" id="premia3" placeholder="Premia 3" value="0">
+            </div>
+
+            <label>Ilość nadgodzin 50tki:</label>
+            <input type="number" id="nadgodziny50" value="0">
+
+            <label>Ilość nadgodzin 100tki:</label>
+            <input type="number" id="nadgodziny100" value="0">
+
+            <button type="submit">Oblicz</button>
+        </form>
+
+        <div id="wyniki" class="wyniki">
+            <h2>Wyniki</h2>
+            <p><strong>Stawka godzinowa brutto:</strong> <span id="stawkaBrutto"></span> zł</p>
+            <p><strong>Stawka godzinowa netto:</strong> <span id="stawkaNetto"></span> zł</p>
+            <hr>
+            <p><strong>Stawka 50tki brutto:</strong> <span id="stawka50Brutto"></span> zł</p>
+            <p><strong>Stawka 50tki netto:</strong> <span id="stawka50Netto"></span> zł</p>
+            <p><strong>Stawka 100tki brutto:</strong> <span id="stawka100Brutto"></span> zł</p>
+            <p><strong>Stawka 100tki netto:</strong> <span id="stawka100Netto"></span> zł</p>
+            <hr>
+            <p><strong>Suma nadgodzin brutto:</strong> <span id="nadgodzinyBrutto"></span> zł</p>
+            <p><strong>Suma nadgodzin netto:</strong> <span id="nadgodzinyNetto"></span> zł</p>
+        </div>
+
+        <footer>
+            Autor: <strong>Benc Kacper</strong>
+        </footer>
+    </div>
+
+    <script src="scripts.js"></script>
+</body>
+</html>
